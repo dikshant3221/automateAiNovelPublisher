@@ -1,0 +1,32 @@
+{"timestamp":"00:00:03.193","source":"Server","level":"LOG","message":"[db] source: process env"}
+{"timestamp":"00:00:03.194","source":"Server","level":"LOG","message":"[press] idle — set AUTO_PRESS=true to publish five novels a day unattended"}
+{"timestamp":"00:00:03.199","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:51.594","source":"Server","level":"LOG","message":"[db] source: process env"}
+{"timestamp":"00:01:46.258","source":"Server","level":"LOG","message":"[db] source: process env"}
+{"timestamp":"00:03:52.632","source":"Server","level":"ERROR","message":"[providers] gemini \"The operation was aborted due to timeout\""}
+{"timestamp":"00:06:13.305","source":"Server","level":"ERROR","message":"[providers] gemini \"503 — {\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\""}
+{"timestamp":"00:09:13.335","source":"Server","level":"ERROR","message":"[providers] nvidia \"nvidia/nemotron-3-ultra-550b-a55b\" \"The operation was aborted due to timeout\""}
+{"timestamp":"00:09:13.464","source":"Server","level":"WARN","message":"[providers] nvidia model meta/llama-3.3-70b-instruct retired — trying next"}
+{"timestamp":"00:09:13.464","source":"Server","level":"ERROR","message":"[providers] all nvidia models failed"}
+{"timestamp":"00:09:16.861","source":"Server","level":"ERROR","message":"[providers] gemini \"503 — {\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\""}
+{"timestamp":"00:12:16.895","source":"Server","level":"ERROR","message":"[providers] nvidia \"nvidia/nemotron-3-ultra-550b-a55b\" \"The operation was aborted due to timeout\""}
+{"timestamp":"00:12:17.022","source":"Server","level":"WARN","message":"[providers] nvidia model meta/llama-3.3-70b-instruct retired — trying next"}
+{"timestamp":"00:12:17.022","source":"Server","level":"ERROR","message":"[providers] all nvidia models failed"}
+{"timestamp":"00:12:59.610","source":"Server","level":"ERROR","message":"[providers] gemini \"503 — {\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\""}
+{"timestamp":"00:13:11.711","source":"Server","level":"ERROR","message":"[providers] gemini \"503 — {\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\""}
+{"timestamp":"00:13:59.661","source":"Server","level":"ERROR","message":"[providers] gemini \"503 — {\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\""}
+{"timestamp":"00:16:11.736","source":"Server","level":"ERROR","message":"[providers] nvidia \"nvidia/nemotron-3-ultra-550b-a55b\" \"The operation was aborted due to timeout\""}
+{"timestamp":"00:16:11.866","source":"Server","level":"WARN","message":"[providers] nvidia model meta/llama-3.3-70b-instruct retired — trying next"}
+{"timestamp":"00:16:11.866","source":"Server","level":"ERROR","message":"[providers] all nvidia models failed"}
+{"timestamp":"00:16:21.508","source":"Server","level":"ERROR","message":"[providers] gemini \"503 — {\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\""}
+{"timestamp":"00:16:59.667","source":"Server","level":"ERROR","message":"[providers] nvidia \"nvidia/nemotron-3-ultra-550b-a55b\" \"The operation was aborted due to timeout\""}
+{"timestamp":"00:16:59.782","source":"Server","level":"WARN","message":"[providers] nvidia model meta/llama-3.3-70b-instruct retired — trying next"}
+{"timestamp":"00:16:59.782","source":"Server","level":"ERROR","message":"[providers] all nvidia models failed"}
+{"timestamp":"00:17:04.671","source":"Server","level":"ERROR","message":"[providers] gemini \"503 — {\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\""}
+{"timestamp":"00:19:21.530","source":"Server","level":"ERROR","message":"[providers] nvidia \"nvidia/nemotron-3-ultra-550b-a55b\" \"The operation was aborted due to timeout\""}
+{"timestamp":"00:19:21.658","source":"Server","level":"WARN","message":"[providers] nvidia model meta/llama-3.3-70b-instruct retired — trying next"}
+{"timestamp":"00:19:21.659","source":"Server","level":"ERROR","message":"[providers] all nvidia models failed"}
+{"timestamp":"00:19:37.353","source":"Server","level":"ERROR","message":"[providers] gemini \"503 — {\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\""}
+{"timestamp":"00:20:04.691","source":"Server","level":"ERROR","message":"[providers] nvidia \"nvidia/nemotron-3-ultra-550b-a55b\" \"The operation was aborted due to timeout\""}
+{"timestamp":"00:20:04.840","source":"Server","level":"WARN","message":"[providers] nvidia model meta/llama-3.3-70b-instruct retired — trying next"}
+{"timestamp":"00:20:04.840","source":"Server","level":"ERROR","message":"[providers] all nvidia models failed"}
