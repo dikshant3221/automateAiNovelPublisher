@@ -26,8 +26,8 @@ function Fonts() {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-paper text-ink">
+    <html lang="en" suppressHydrationWarning>
+      <body className="min-h-screen bg-paper text-ink" suppressHydrationWarning>
         <Fonts />
         <PressRail />
         <div className="md:pl-14">{children}</div>

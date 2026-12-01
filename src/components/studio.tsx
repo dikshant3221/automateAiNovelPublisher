@@ -732,30 +732,30 @@ export default function Studio({ initialId, novels: initialNovels, quota, provid
                 <span>{novel ? novel.words.toLocaleString("en-US") : 0} words</span>
                 <span>target 50,000 w</span>
               </div>
-              <div className="mt-2 h-2 w-full bg-ink/12">
-                <div
-                  className="h-full bg-verm transition-[width] duration-700"
-                  style={{ width: `${Math.min(100, ((novel?.words ?? 0) / 50000) * 100).toFixed(1)}%` }}
-                />
+          <div className="mt-2 h-2 w-full bg-ink/12">
+            <div
+              className="h-full bg-verm transition-[width] duration-700"
+              style={{ width: `${Math.min(100, ((novel?.words ?? 0) / 50000) * 100).toFixed(1)}%` }}
+            />
+          </div>
+          <dl className="mt-4 space-y-1.5 font-mono text-[11px] tabular-nums">
+            {[
+              ["chapters", novel ? String(novel.chapters?.length ?? 0) : "—"],
+              ["pages", novel ? String(novel.pages) : "—"],
+              ["words", novel ? novel.words.toLocaleString("en-US") : "—"],
+              ["target", "50,000 w · 20 chapters"],
+            ].map(([k, v]) => (
+              <div key={k} className="flex justify-between border-b border-ink/12 pb-1.5">
+                <dt className="text-greige-dk">{k}</dt>
+                <dd>{v}</dd>
               </div>
-              <dl className="mt-4 space-y-1.5 font-mono text-[11px] tabular-nums">
-                {[
-                  ["chapters", novel ? String(novel.chapters?.length ?? 0) : "—"],
-                  ["pages", novel ? String(novel.pages) : "—"],
-                  ["words", novel ? novel.words.toLocaleString("en-US") : "—"],
-                  ["target", "50,000 w · 20 chapters"],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex justify-between border-b border-ink/12 pb-1.5">
-                    <dt className="text-greige-dk">{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-3 text-[12px] leading-relaxed text-greige-dk">
-                Complete novel written in a single pass. 20 chapters, ~2,500 words each, ~10 minutes per chapter to read.
-              </p>
-            </div>
-          </Panel>
+            ))}
+          </dl>
+          <p className="mt-3 text-[12px] leading-relaxed text-greige-dk">
+            Complete, unabridged novel written in a single pass. Master Bot enforces storytelling, emotional stakes, and pacing. Pro Desk Bot automatically repairs continuity and chapter hooks.
+          </p>
+        </div>
+      </Panel>
 
           {/* craft analysis */}
           <Panel title="Craft analysis" className="mt-5" right={craft ? <span className="font-mono text-[13px] text-verm">{craft.grade}</span> : null}>
@@ -856,37 +856,86 @@ export default function Studio({ initialId, novels: initialNovels, quota, provid
             </div>
           </Panel>
 
-          {/* pro desk — thirty instruments on this manuscript */}
+          {/* pro desk — thirty instruments + repair bot */}
           <Panel
             title="Pro desk"
             className="mt-5"
             right={pro ? <span className="font-mono text-[13px] text-verm">{pro.score}/{pro.max} · {pro.grade}</span> : null}
           >
-            {!pro ? (
-              <p className="px-4 py-5 text-[13px] text-greige-dk">Instruments run the moment a manuscript exists.</p>
-            ) : (
-              <div className="p-4">
-                <p className="text-[13px] leading-relaxed text-ink/80">
-                  {fails + warns === 0
-                    ? `All ${pro.max} instruments pass. Readability ${pro.stats.flesch}, hooks ${(pro.stats.hookRate * 100).toFixed(0)}%, advisory ${pro.stats.advisory}.`
-                    : `${fails} blocking · ${warns} advisory · readability ${pro.stats.flesch} · hooks ${(pro.stats.hookRate * 100).toFixed(0)}% · ${pro.stats.advisory}.`}
-                </p>
-                <ul className="mt-3 max-h-[46vh] space-y-2.5 overflow-y-auto pr-1">
-                  {pro.findings.map((f) => (
-                    <li key={f.id} className="border-b border-ink/12 pb-2.5">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[13px] font-semibold tracking-tight">{f.label}</span>
-                        <span className={`label ${f.state === "pass" ? "text-verm" : f.state === "warn" ? "text-foil" : "text-ink"}`}>
-                          {f.state}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-[12px] leading-snug text-greige-dk">{f.detail}</p>
-                      {f.state !== "pass" && f.fix ? <p className="mt-1 text-[12px] leading-snug text-verm-dk">↳ {f.fix}</p> : null}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <div className="p-4">
+              {/* ═══ REPAIR BOT BUTTON ═══ */}
+              {novel && (fails > 0 || warns > 0 || !novel.words || novel.words === 0) ? (
+                <div className="mb-4 border border-verm/40 bg-verm/5 p-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (!novelId) return;
+                        setBusy("repair");
+                        setErr("");
+                        try {
+                          const res = await fetch("/api/repair", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ novelId }),
+                          });
+                          const data = await res.json();
+                          setErr(data.message || "Repair complete.");
+                          if (data.action === "restarted") {
+                            // Poll for the pipeline to finish
+                            setTimeout(() => { load(novelId); refreshSlate(); }, 2000);
+                          } else {
+                            await load(novelId);
+                          }
+                        } finally {
+                          setBusy("");
+                        }
+                      }}
+                      disabled={busy !== "" || isRunning}
+                      className="bg-verm px-5 py-2.5 label text-paper transition-colors hover:bg-ink disabled:opacity-40"
+                    >
+                      {busy === "repair" ? "🔧 Bot repairing…" : novel.words === 0 ? "🔧 Write this novel now" : "🔧 Fix all failures"}
+                    </button>
+                    <span className="text-[12px] text-greige-dk">
+                      {novel.words === 0
+                        ? "Novel is empty — the bot will restart the full pipeline and write 20 chapters."
+                        : `${fails} blocking · ${warns} advisory — the bot will diagnose and repair.`}
+                    </span>
+                  </div>
+                  {novel.words === 0 && novel.demo ? (
+                    <p className="mt-2 text-[12px] text-verm-dk font-semibold">
+                      ⚠ To generate a 50,000-word AI novel, add GEMINI_API_KEY or NVIDIA_API_KEY in the Key Vault at /setup first.
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {!pro ? (
+                <p className="text-[13px] text-greige-dk">Instruments run the moment a manuscript exists.</p>
+              ) : (
+                <>
+                  <p className="text-[13px] leading-relaxed text-ink/80">
+                    {fails + warns === 0
+                      ? `All ${pro.max} instruments pass. Readability ${pro.stats.flesch}, hooks ${(pro.stats.hookRate * 100).toFixed(0)}%, advisory ${pro.stats.advisory}.`
+                      : `${fails} blocking · ${warns} advisory · readability ${pro.stats.flesch} · hooks ${(pro.stats.hookRate * 100).toFixed(0)}% · ${pro.stats.advisory}.`}
+                  </p>
+                  <ul className="mt-3 max-h-[46vh] space-y-2.5 overflow-y-auto pr-1">
+                    {pro.findings.map((f) => (
+                      <li key={f.id} className="border-b border-ink/12 pb-2.5">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-[13px] font-semibold tracking-tight">{f.label}</span>
+                          <span className={`label ${f.state === "pass" ? "text-verm" : f.state === "warn" ? "text-foil" : "text-ink"}`}>
+                            {f.state}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[12px] leading-snug text-greige-dk">{f.detail}</p>
+                        {f.state !== "pass" && f.fix ? <p className="mt-1 text-[12px] leading-snug text-verm-dk">↳ {f.fix}</p> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
           </Panel>
 
           {/* publish agent */}

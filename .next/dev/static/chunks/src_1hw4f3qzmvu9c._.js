@@ -2657,12 +2657,12 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/studio.tsx",
                                                 lineNumber: 736,
-                                                columnNumber: 17
+                                                columnNumber: 13
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/studio.tsx",
                                             lineNumber: 735,
-                                            columnNumber: 15
+                                            columnNumber: 11
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("dl", {
                                             className: "mt-4 space-y-1.5 font-mono text-[11px] tabular-nums",
@@ -2692,33 +2692,33 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/studio.tsx",
                                                             lineNumber: 749,
-                                                            columnNumber: 21
+                                                            columnNumber: 17
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("dd", {
                                                             children: v
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/studio.tsx",
                                                             lineNumber: 750,
-                                                            columnNumber: 21
+                                                            columnNumber: 17
                                                         }, this)
                                                     ]
                                                 }, k, true, {
                                                     fileName: "[project]/src/components/studio.tsx",
                                                     lineNumber: 748,
-                                                    columnNumber: 19
+                                                    columnNumber: 15
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/studio.tsx",
                                             lineNumber: 741,
-                                            columnNumber: 15
+                                            columnNumber: 11
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             className: "mt-3 text-[12px] leading-relaxed text-greige-dk",
-                                            children: "Complete novel written in a single pass. 20 chapters, ~2,500 words each, ~10 minutes per chapter to read."
+                                            children: "Complete, unabridged novel written in a single pass. Master Bot enforces storytelling, emotional stakes, and pacing. Pro Desk Bot automatically repairs continuity and chapter hooks."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/studio.tsx",
                                             lineNumber: 754,
-                                            columnNumber: 15
+                                            columnNumber: 11
                                         }, this)
                                     ]
                                 }, void 0, true, {
@@ -3129,89 +3129,170 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                     lineNumber: 863,
                                     columnNumber: 26
                                 }, this) : null,
-                                children: !pro ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "px-4 py-5 text-[13px] text-greige-dk",
-                                    children: "Instruments run the moment a manuscript exists."
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/studio.tsx",
-                                    lineNumber: 866,
-                                    columnNumber: 15
-                                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "p-4",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "text-[13px] leading-relaxed text-ink/80",
-                                            children: fails + warns === 0 ? `All ${pro.max} instruments pass. Readability ${pro.stats.flesch}, hooks ${(pro.stats.hookRate * 100).toFixed(0)}%, advisory ${pro.stats.advisory}.` : `${fails} blocking · ${warns} advisory · readability ${pro.stats.flesch} · hooks ${(pro.stats.hookRate * 100).toFixed(0)}% · ${pro.stats.advisory}.`
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/studio.tsx",
-                                            lineNumber: 869,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
-                                            className: "mt-3 max-h-[46vh] space-y-2.5 overflow-y-auto pr-1",
-                                            children: pro.findings.map((f)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                                                    className: "border-b border-ink/12 pb-2.5",
+                                        novel && (fails > 0 || warns > 0 || !novel.words || novel.words === 0) ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "mb-4 border border-verm/40 bg-verm/5 p-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex flex-wrap items-center gap-3",
                                                     children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                            className: "flex items-baseline justify-between gap-2",
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "text-[13px] font-semibold tracking-tight",
-                                                                    children: f.label
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/studio.tsx",
-                                                                    lineNumber: 878,
-                                                                    columnNumber: 25
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: `label ${f.state === "pass" ? "text-verm" : f.state === "warn" ? "text-foil" : "text-ink"}`,
-                                                                    children: f.state
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/studio.tsx",
-                                                                    lineNumber: 879,
-                                                                    columnNumber: 25
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/src/components/studio.tsx",
-                                                            lineNumber: 877,
-                                                            columnNumber: 23
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                            className: "mt-0.5 text-[12px] leading-snug text-greige-dk",
-                                                            children: f.detail
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                            type: "button",
+                                                            onClick: async ()=>{
+                                                                if (!novelId) return;
+                                                                setBusy("repair");
+                                                                setErr("");
+                                                                try {
+                                                                    const res = await fetch("/api/repair", {
+                                                                        method: "POST",
+                                                                        headers: {
+                                                                            "Content-Type": "application/json"
+                                                                        },
+                                                                        body: JSON.stringify({
+                                                                            novelId
+                                                                        })
+                                                                    });
+                                                                    const data = await res.json();
+                                                                    setErr(data.message || "Repair complete.");
+                                                                    if (data.action === "restarted") {
+                                                                        // Poll for the pipeline to finish
+                                                                        setTimeout(()=>{
+                                                                            load(novelId);
+                                                                            refreshSlate();
+                                                                        }, 2000);
+                                                                    } else {
+                                                                        await load(novelId);
+                                                                    }
+                                                                } finally{
+                                                                    setBusy("");
+                                                                }
+                                                            },
+                                                            disabled: busy !== "" || isRunning,
+                                                            className: "bg-verm px-5 py-2.5 label text-paper transition-colors hover:bg-ink disabled:opacity-40",
+                                                            children: busy === "repair" ? "🔧 Bot repairing…" : novel.words === 0 ? "🔧 Write this novel now" : "🔧 Fix all failures"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/studio.tsx",
-                                                            lineNumber: 883,
-                                                            columnNumber: 23
+                                                            lineNumber: 870,
+                                                            columnNumber: 21
                                                         }, this),
-                                                        f.state !== "pass" && f.fix ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                            className: "mt-1 text-[12px] leading-snug text-verm-dk",
-                                                            children: [
-                                                                "↳ ",
-                                                                f.fix
-                                                            ]
-                                                        }, void 0, true, {
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "text-[12px] text-greige-dk",
+                                                            children: novel.words === 0 ? "Novel is empty — the bot will restart the full pipeline and write 20 chapters." : `${fails} blocking · ${warns} advisory — the bot will diagnose and repair.`
+                                                        }, void 0, false, {
                                                             fileName: "[project]/src/components/studio.tsx",
-                                                            lineNumber: 884,
-                                                            columnNumber: 54
-                                                        }, this) : null
+                                                            lineNumber: 899,
+                                                            columnNumber: 21
+                                                        }, this)
                                                     ]
-                                                }, f.id, true, {
+                                                }, void 0, true, {
                                                     fileName: "[project]/src/components/studio.tsx",
-                                                    lineNumber: 876,
+                                                    lineNumber: 869,
+                                                    columnNumber: 19
+                                                }, this),
+                                                novel.words === 0 && novel.demo ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                    className: "mt-2 text-[12px] text-verm-dk font-semibold",
+                                                    children: "⚠ To generate a 50,000-word AI novel, add GEMINI_API_KEY or NVIDIA_API_KEY in the Key Vault at /setup first."
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/studio.tsx",
+                                                    lineNumber: 906,
                                                     columnNumber: 21
-                                                }, this))
+                                                }, this) : null
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/studio.tsx",
+                                            lineNumber: 868,
+                                            columnNumber: 17
+                                        }, this) : null,
+                                        !pro ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "text-[13px] text-greige-dk",
+                                            children: "Instruments run the moment a manuscript exists."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/studio.tsx",
-                                            lineNumber: 874,
+                                            lineNumber: 914,
+                                            columnNumber: 17
+                                        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                    className: "text-[13px] leading-relaxed text-ink/80",
+                                                    children: fails + warns === 0 ? `All ${pro.max} instruments pass. Readability ${pro.stats.flesch}, hooks ${(pro.stats.hookRate * 100).toFixed(0)}%, advisory ${pro.stats.advisory}.` : `${fails} blocking · ${warns} advisory · readability ${pro.stats.flesch} · hooks ${(pro.stats.hookRate * 100).toFixed(0)}% · ${pro.stats.advisory}.`
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/studio.tsx",
+                                                    lineNumber: 917,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
+                                                    className: "mt-3 max-h-[46vh] space-y-2.5 overflow-y-auto pr-1",
+                                                    children: pro.findings.map((f)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                                            className: "border-b border-ink/12 pb-2.5",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "flex items-baseline justify-between gap-2",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "text-[13px] font-semibold tracking-tight",
+                                                                            children: f.label
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/src/components/studio.tsx",
+                                                                            lineNumber: 926,
+                                                                            columnNumber: 27
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: `label ${f.state === "pass" ? "text-verm" : f.state === "warn" ? "text-foil" : "text-ink"}`,
+                                                                            children: f.state
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/src/components/studio.tsx",
+                                                                            lineNumber: 927,
+                                                                            columnNumber: 27
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/src/components/studio.tsx",
+                                                                    lineNumber: 925,
+                                                                    columnNumber: 25
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "mt-0.5 text-[12px] leading-snug text-greige-dk",
+                                                                    children: f.detail
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/studio.tsx",
+                                                                    lineNumber: 931,
+                                                                    columnNumber: 25
+                                                                }, this),
+                                                                f.state !== "pass" && f.fix ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "mt-1 text-[12px] leading-snug text-verm-dk",
+                                                                    children: [
+                                                                        "↳ ",
+                                                                        f.fix
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/src/components/studio.tsx",
+                                                                    lineNumber: 932,
+                                                                    columnNumber: 56
+                                                                }, this) : null
+                                                            ]
+                                                        }, f.id, true, {
+                                                            fileName: "[project]/src/components/studio.tsx",
+                                                            lineNumber: 924,
+                                                            columnNumber: 23
+                                                        }, this))
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/studio.tsx",
+                                                    lineNumber: 922,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/studio.tsx",
+                                            lineNumber: 916,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/studio.tsx",
-                                    lineNumber: 868,
-                                    columnNumber: 15
+                                    lineNumber: 865,
+                                    columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/studio.tsx",
@@ -3226,7 +3307,7 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                     children: lastJob?.status ?? "idle"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/studio.tsx",
-                                    lineNumber: 896,
+                                    lineNumber: 945,
                                     columnNumber: 20
                                 }, this),
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3243,7 +3324,7 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                     children: busy === "publish" ? "Agent working…" : lastJob ? "Re-run publish job" : "Publish this book"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/studio.tsx",
-                                                    lineNumber: 900,
+                                                    lineNumber: 949,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3251,13 +3332,13 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                     children: lastJob?.transport ?? "—"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/studio.tsx",
-                                                    lineNumber: 908,
+                                                    lineNumber: 957,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/studio.tsx",
-                                            lineNumber: 899,
+                                            lineNumber: 948,
                                             columnNumber: 15
                                         }, this),
                                         !lastJob ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3265,7 +3346,7 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                             children: "Queued automatically the moment an imprint finishes setting — log in, drop the files, paste the fields, stop at review."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/studio.tsx",
-                                            lineNumber: 912,
+                                            lineNumber: 961,
                                             columnNumber: 17
                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "mt-3 space-y-2",
@@ -3279,12 +3360,12 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                             children: e
                                                         }, e, false, {
                                                             fileName: "[project]/src/components/studio.tsx",
-                                                            lineNumber: 919,
+                                                            lineNumber: 968,
                                                             columnNumber: 23
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/studio.tsx",
-                                                    lineNumber: 917,
+                                                    lineNumber: 966,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3298,7 +3379,7 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                                         children: l.t.slice(11, 19)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/studio.tsx",
-                                                                        lineNumber: 927,
+                                                                        lineNumber: 976,
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     " ",
@@ -3306,7 +3387,7 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                                 ]
                                                             }, i, true, {
                                                                 fileName: "[project]/src/components/studio.tsx",
-                                                                lineNumber: 926,
+                                                                lineNumber: 975,
                                                                 columnNumber: 23
                                                             }, this)),
                                                         JOB_ACTIVE.includes(lastJob.status) ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3317,13 +3398,13 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/studio.tsx",
-                                                            lineNumber: 930,
+                                                            lineNumber: 979,
                                                             columnNumber: 60
                                                         }, this) : null
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/studio.tsx",
-                                                    lineNumber: 924,
+                                                    lineNumber: 973,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3337,12 +3418,12 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                             ]
                                                         }, f, true, {
                                                             fileName: "[project]/src/components/studio.tsx",
-                                                            lineNumber: 934,
+                                                            lineNumber: 983,
                                                             columnNumber: 23
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/studio.tsx",
-                                                    lineNumber: 932,
+                                                    lineNumber: 981,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3354,7 +3435,7 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                             children: "KDP_EMAIL"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/studio.tsx",
-                                                            lineNumber: 941,
+                                                            lineNumber: 990,
                                                             columnNumber: 53
                                                         }, this),
                                                         " +",
@@ -3364,31 +3445,31 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                             children: "KDP_PASSWORD"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/studio.tsx",
-                                                            lineNumber: 942,
+                                                            lineNumber: 991,
                                                             columnNumber: 21
                                                         }, this),
                                                         " and Playwright, and all five slots publish themselves."
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/studio.tsx",
-                                                    lineNumber: 939,
+                                                    lineNumber: 988,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/studio.tsx",
-                                            lineNumber: 916,
+                                            lineNumber: 965,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/studio.tsx",
-                                    lineNumber: 898,
+                                    lineNumber: 947,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/studio.tsx",
-                                lineNumber: 893,
+                                lineNumber: 942,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Panel, {
@@ -3399,7 +3480,7 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                     children: "blurb"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/studio.tsx",
-                                    lineNumber: 950,
+                                    lineNumber: 999,
                                     columnNumber: 68
                                 }, this),
                                 children: [
@@ -3408,7 +3489,7 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                         children: meta.description.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/studio.tsx",
-                                        lineNumber: 951,
+                                        lineNumber: 1000,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3419,7 +3500,7 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                 children: "publish route"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/studio.tsx",
-                                                lineNumber: 955,
+                                                lineNumber: 1004,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ol", {
@@ -3439,25 +3520,25 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                                 children: String(i + 1).padStart(2, "0")
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/studio.tsx",
-                                                                lineNumber: 966,
+                                                                lineNumber: 1015,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: s
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/studio.tsx",
-                                                                lineNumber: 967,
+                                                                lineNumber: 1016,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, s, true, {
                                                         fileName: "[project]/src/components/studio.tsx",
-                                                        lineNumber: 965,
+                                                        lineNumber: 1014,
                                                         columnNumber: 19
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/studio.tsx",
-                                                lineNumber: 956,
+                                                lineNumber: 1005,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3465,19 +3546,19 @@ function Studio({ initialId, novels: initialNovels, quota, provider, dbError }) 
                                                 children: "Amazon publishes no public KDP API, so no bot can submit for you — this is the complete hand-off, every field one tap from the clipboard."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/studio.tsx",
-                                                lineNumber: 971,
+                                                lineNumber: 1020,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/studio.tsx",
-                                        lineNumber: 954,
+                                        lineNumber: 1003,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/studio.tsx",
-                                lineNumber: 950,
+                                lineNumber: 999,
                                 columnNumber: 11
                             }, this)
                         ]
@@ -5530,10 +5611,11 @@ const GENRES = [
     "Crime",
     "Historical Family Saga"
 ];
-function premisePrompt(genre, seed) {
+function premisePrompt(genre, avoidTitles, seed) {
+    const avoid = avoidTitles.length > 0 ? `\nCRITICAL: DO NOT use any of these existing plots or titles: ${avoidTitles.join(" | ")}.` : "";
     return `You are the premise engine of a professional novel press preparing a Kindle eBook.
 
-Write ONE original premise for a ${genre}${seed ? ` inspired by this working title: "${seed}"` : ""}.
+Write ONE highly original premise for a ${genre}${seed ? ` inspired by this working title: "${seed}"` : ""}.${avoid}
 
 Rules:
 - The logline: one clear want, one threat, one setting. 12 words max. Plain words — no fancy vocabulary in the logline.
@@ -5577,10 +5659,10 @@ function platesPrompt(premise, slot) {
         mid: "the turning point of the novel, an interior scene, one shaft of light",
         outro: "the final image of the novel, resolution, low light, open horizon"
     };
-    return `${brief[slot]} for the literary novel "${premise.title}" (${premise.genre}). ${premise.logline} Rendered as a nineteenth-century steel engraving printed on warm ivory book stock: fine cross-hatched line work, ink black on cream paper, faint plate impression and foxing at the edges, calm space at the base for a caption. Austere, elegiac. No text, no lettering, no watermark, no signature.`;
+    return `Masterpiece vintage book illustration. ${brief[slot]} for the novel "${premise.title}" (${premise.genre}). ${premise.logline} Rendered strictly as a high-end nineteenth-century steel engraving printed on warm ivory book stock. Exquisite detail, fine cross-hatched line work, ink black on cream paper, atmospheric lighting, photogravure quality. ABSOLUTELY NO TEXT, NO LETTERS, NO CAPTIONS, NO WATERMARK.`;
 }
 function coverPrompt(premise) {
-    return `Portrait paperback cover art for the literary novel "${premise.title}". ${premise.logline} Oil on linen, restrained palette of ink black, warm greige, oxblood and a single small vermilion glow; visible brush texture and aged varnish; one light source, one silhouette, deep atmospheric perspective; generous empty sky at the top for a title. Mid-century literary jacket art. No text, no letters, no watermark, no logo.`;
+    return `Award-winning bestselling traditional publishing book cover art for the novel "${premise.title}". ${premise.logline}. Breathtaking cinematic composition, 8k resolution, highly detailed, striking silhouette, perfect lighting, moody atmosphere, rich textures. Epic and professional. ABSOLUTELY NO TEXT, NO LETTERS, NO WATERMARKS, NO TYPOGRAPHY. Clean empty space at the top.`;
 }
 function kdpPrompt(premise) {
     return `You are the imprint sheet of a professional novel press, preparing an Amazon KDP listing.

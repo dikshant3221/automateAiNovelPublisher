@@ -62,21 +62,21 @@ export function buildKit(novel: Novel, cat: Category): Kit {
 
   const aplus = [
     `WHY THIS ONE — ${logline}`,
-    `WHAT YOU ARE GETTING — ${Math.round(cat.targetWords / 1000)},000 words across thirty parts; a complete novel with a finished arc, not a serial that stops. Written for ${cat.minutesPerDay} minutes a night.`,
-    `IF YOU LIKED ${comp.toUpperCase()} — you will recognise the ${t1} and the ${t2}, and you will not see the turn at part four.`,
+    `WHAT YOU ARE GETTING — A complete, full-length ${Math.round(cat.targetWords / 1000)},000-word novel with a satisfying, finished arc. No cliffhanger endings that force you to buy the next book.`,
+    `IF YOU LIKED ${comp.toUpperCase()} — you will recognise the ${t1} and the ${t2}, and you will not see the final turn coming.`,
     `THE SHELF — ${cat.shelves[0]} · comparable tropes: ${cat.tropes.slice(0, 4).join(", ")}.`,
   ];
 
   const email = [
-    `Subject: A new ${cat.name.toLowerCase()} novel, and a reason to read it tonight`,
+    `Subject: A new ${cat.name.toLowerCase()} novel to get lost in`,
     ``,
     `Hi,`,
     ``,
     `${logline}`,
     ``,
-    `${title} by ${novel.author} is live. It runs ${Math.round(cat.targetWords / 1000)},000 words — ${cat.minutesPerDay} minutes a night for thirty nights, which is how long the story wants anyway.`,
+    `${title} by ${novel.author} is live. It runs a full ${Math.round(cat.targetWords / 1000)},000 words — a complete, immersive read.`,
     ``,
-    `Open on chapter one tonight: ${cat.tropes[0]}, a town that keeps its own records, and one line on the last page of part one that will cost you part two.`,
+    `Open on chapter one tonight: ${cat.tropes[0]}, high stakes, and an ending you won't see coming.`,
     ``,
     `${cat.price} on Kindle · free to read in Kindle Unlimited.`,
     ``,

@@ -175,7 +175,7 @@ function descriptionHtml(book: { title: string; author: string; logline: string;
     `<p><b>${hook}.</b></p>`,
     `<p>${book.premise}</p>`,
     `<p>${cat.tropes.slice(0, 3).map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(" · ")} — perfect for fans of ${cat.comps.join(", ")}.</p>`,
-    `<p><i>${cat.price} · free in Kindle Unlimited · a complete novel, ${TARGET_WORDS.toLocaleString("en-US")} words, ${TARGET_CHAPTERS} chapters.</i></p>`,
+    `<p><i>${cat.price} · free in Kindle Unlimited · a complete, immersive 50,000-word novel.</i></p>`,
   ].join("");
 }
 
@@ -218,7 +218,11 @@ export async function runPipeline(novelId: string) {
     await step(novelId, 1, "drafting", async () => {
       let detail = `${cat.name} · ${band.name} · bundled premise`;
       if (model) {
-        const r = await complete(premisePrompt(book.genre, row.title || undefined) + guidance(cat, band), 1);
+        // Fetch recent titles so the AI doesn't repeat itself
+        const recent = await db.select({ title: novels.title }).from(novels).orderBy(desc(novels.createdAt)).limit(15);
+        const avoidTitles = recent.map((r) => r.title);
+
+        const r = await complete(premisePrompt(book.genre, avoidTitles, row.title || undefined) + guidance(cat, band), 1);
         const j = r ? extractJson<Partial<Book>>(r.text) : null;
         if (r && j?.title && j.logline) {
           book.title   = j.title;
@@ -319,17 +323,19 @@ export async function runPipeline(novelId: string) {
           return { n: o.n, title: parsed?.title || o.title, paragraphs: paras };
         }
 
-        // ── PASS 1: write the planned chapters ──
-        for (const o of chapterOutline) {
-          const ch = await writeChapter(o);
-          if (ch) {
-            built.push(ch);
-            totalWords = built.reduce((s, c) => s + countW(c.paragraphs), 0);
+        // ── PASS 1: write the planned chapters IN PARALLEL BATCHES (MASSIVE SPEEDUP) ──
+        const BATCH_SIZE = 5;
+        for (let i = 0; i < chapterOutline.length; i += BATCH_SIZE) {
+          const batch = chapterOutline.slice(i, i + BATCH_SIZE);
+          const results = await Promise.all(batch.map((o) => writeChapter(o)));
+          
+          for (const ch of results) {
+            if (ch) built.push(ch);
           }
-          // checkpoint every 4 chapters so the UI can track progress
-          if (built.length % 4 === 0 && built.length > 0) {
-            await db.update(novels).set({ chapters: built, words: totalWords, status: "drafting" }).where(eq(novels.id, novelId));
-          }
+          
+          totalWords = built.reduce((s, c) => s + countW(c.paragraphs), 0);
+          // checkpoint after every batch so the UI can track progress
+          await db.update(novels).set({ chapters: built, words: totalWords, status: "drafting" }).where(eq(novels.id, novelId));
         }
 
         // ── PASS 2: if still under 50k, keep adding chapters until we hit it ──
@@ -359,26 +365,59 @@ export async function runPipeline(novelId: string) {
           }
         }
 
-        console.log(`[pipeline] manuscript complete: ${built.length} chapters, ${totalWords.toLocaleString("en-US")} words`);
+        console.log(`[pipeline] manuscript drafted: ${built.length} chapters, ${totalWords.toLocaleString("en-US")} words`);
 
-        // ── PASS 3: editorial gate — revise every chapter, keep the better draft ──
+        // ── PASS 3: PRO DESK REPAIR BOT ──
+        // Instead of blind revisions, we run the Pro Desk analysis on the full manuscript
+        // and surgically repair ONLY the chapters that caused failures.
         if (built.length >= 10 && process.env.QUALITY_REVISE !== "off") {
           let improved = 0;
+          let fixedHooks = 0;
+          let fixedContinuity = 0;
+
+          // 1. Check Hook Failures
           for (let i = 0; i < built.length; i++) {
-            const before = analyse(built[i].paragraphs.join("\n\n"));
-            const r2 = await complete(editPrompt(built[i], cat), 0.5);
-            const p2 = r2 ? extractJson<{ paragraphs?: string[] }>(r2.text) : null;
-            const paras2 = (p2?.paragraphs ?? []).map(String).filter((p) => p.trim().length > 40);
-            if (paras2.length >= 2) {
-              const after = analyse(paras2.join("\n\n"));
-              if (after.score > before.score || (after.score === before.score && after.clicheHits < before.clicheHits)) {
-                built[i] = { ...built[i], paragraphs: paras2 };
-                improved++;
-              }
-            }
+             const c = built[i];
+             const last = (c.paragraphs[c.paragraphs.length - 1] ?? "").trim();
+             const lastSentence = (last.match(/[^.!?]+[.!?]*$/) ?? [last])[0].trim();
+             const hasHook = /\?$/.test(lastSentence) || /[…]$/.test(lastSentence) || /\b(but|until|yet|never|not once|now)\b/i.test(lastSentence) || lastSentence.split(/\s+/).length <= 14;
+             
+             if (!hasHook) {
+                // Surgically repair the ending of this specific chapter
+                const r2 = await complete(`Rewrite ONLY the final two paragraphs of this chapter to end on a sharp cliffhanger, an open question, or a striking revelation. Keep the prose clean and punchy. Return ONLY JSON: {"paragraphs":[]} \n\n ${c.paragraphs.slice(-3).join("\n\n")}`, 0.6);
+                const p2 = r2 ? extractJson<{paragraphs?: string[]}>(r2.text) : null;
+                if (p2?.paragraphs?.length) {
+                   built[i].paragraphs = [...c.paragraphs.slice(0, -2), ...p2.paragraphs];
+                   improved++;
+                   fixedHooks++;
+                }
+             }
           }
-          console.log(`[pipeline] editorial gate: improved ${improved}/${built.length}`);
-          // recalculate total after editing (edits can change length)
+
+          // 2. Check Continuity Gaps (Missing characters)
+          const bodyText = built.map(c => c.paragraphs.join(" ")).join(" ");
+          const missingCast = book.cast.map(c => c.split("—")[0].split(/[,(.]/)[0].trim()).filter(name => {
+             return name.length > 2 && (bodyText.match(new RegExp(`\\b${name.split(/\s+/)[0]}\\b`, "gi")) ?? []).length < 2;
+          });
+
+          if (missingCast.length > 0) {
+             // Inject missing characters into middle chapters
+             for (const char of missingCast) {
+                const targetIdx = Math.floor(built.length / 2) + Math.floor(Math.random() * 4); // Inject around the middle
+                const c = built[targetIdx];
+                if (!c) continue;
+                const r2 = await complete(`The character "${char}" from the cast list is missing from the story. Rewrite the following chapter to organically include an interaction or scene with "${char}". Keep the length the same. Return ONLY JSON: {"paragraphs":[]} \n\n ${c.paragraphs.join("\n\n")}`, 0.7);
+                const p2 = r2 ? extractJson<{paragraphs?: string[]}>(r2.text) : null;
+                const paras2 = (p2?.paragraphs ?? []).map(String).filter(p => p.trim().length > 40);
+                if (paras2.length > 2) {
+                   built[targetIdx].paragraphs = paras2;
+                   improved++;
+                   fixedContinuity++;
+                }
+             }
+          }
+
+          console.log(`[pipeline] Pro Desk Repair Bot: improved ${improved} chapters (Hooks fixed: ${fixedHooks}, Continuity fixed: ${fixedContinuity})`);
           totalWords = built.reduce((s, c) => s + countW(c.paragraphs), 0);
         }
 

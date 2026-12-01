@@ -1988,20 +1988,20 @@ function buildKit(novel, cat) {
     ];
     const aplus = [
         `WHY THIS ONE — ${logline}`,
-        `WHAT YOU ARE GETTING — ${Math.round(cat.targetWords / 1000)},000 words across thirty parts; a complete novel with a finished arc, not a serial that stops. Written for ${cat.minutesPerDay} minutes a night.`,
-        `IF YOU LIKED ${comp.toUpperCase()} — you will recognise the ${t1} and the ${t2}, and you will not see the turn at part four.`,
+        `WHAT YOU ARE GETTING — A complete, full-length ${Math.round(cat.targetWords / 1000)},000-word novel with a satisfying, finished arc. No cliffhanger endings that force you to buy the next book.`,
+        `IF YOU LIKED ${comp.toUpperCase()} — you will recognise the ${t1} and the ${t2}, and you will not see the final turn coming.`,
         `THE SHELF — ${cat.shelves[0]} · comparable tropes: ${cat.tropes.slice(0, 4).join(", ")}.`
     ];
     const email = [
-        `Subject: A new ${cat.name.toLowerCase()} novel, and a reason to read it tonight`,
+        `Subject: A new ${cat.name.toLowerCase()} novel to get lost in`,
         ``,
         `Hi,`,
         ``,
         `${logline}`,
         ``,
-        `${title} by ${novel.author} is live. It runs ${Math.round(cat.targetWords / 1000)},000 words — ${cat.minutesPerDay} minutes a night for thirty nights, which is how long the story wants anyway.`,
+        `${title} by ${novel.author} is live. It runs a full ${Math.round(cat.targetWords / 1000)},000 words — a complete, immersive read.`,
         ``,
-        `Open on chapter one tonight: ${cat.tropes[0]}, a town that keeps its own records, and one line on the last page of part one that will cost you part two.`,
+        `Open on chapter one tonight: ${cat.tropes[0]}, high stakes, and an ending you won't see coming.`,
         ``,
         `${cat.price} on Kindle · free to read in Kindle Unlimited.`,
         ``,
@@ -2479,10 +2479,11 @@ const GENRES = [
     "Crime",
     "Historical Family Saga"
 ];
-function premisePrompt(genre, seed) {
+function premisePrompt(genre, avoidTitles, seed) {
+    const avoid = avoidTitles.length > 0 ? `\nCRITICAL: DO NOT use any of these existing plots or titles: ${avoidTitles.join(" | ")}.` : "";
     return `You are the premise engine of a professional novel press preparing a Kindle eBook.
 
-Write ONE original premise for a ${genre}${seed ? ` inspired by this working title: "${seed}"` : ""}.
+Write ONE highly original premise for a ${genre}${seed ? ` inspired by this working title: "${seed}"` : ""}.${avoid}
 
 Rules:
 - The logline: one clear want, one threat, one setting. 12 words max. Plain words — no fancy vocabulary in the logline.
@@ -2526,10 +2527,10 @@ function platesPrompt(premise, slot) {
         mid: "the turning point of the novel, an interior scene, one shaft of light",
         outro: "the final image of the novel, resolution, low light, open horizon"
     };
-    return `${brief[slot]} for the literary novel "${premise.title}" (${premise.genre}). ${premise.logline} Rendered as a nineteenth-century steel engraving printed on warm ivory book stock: fine cross-hatched line work, ink black on cream paper, faint plate impression and foxing at the edges, calm space at the base for a caption. Austere, elegiac. No text, no lettering, no watermark, no signature.`;
+    return `Masterpiece vintage book illustration. ${brief[slot]} for the novel "${premise.title}" (${premise.genre}). ${premise.logline} Rendered strictly as a high-end nineteenth-century steel engraving printed on warm ivory book stock. Exquisite detail, fine cross-hatched line work, ink black on cream paper, atmospheric lighting, photogravure quality. ABSOLUTELY NO TEXT, NO LETTERS, NO CAPTIONS, NO WATERMARK.`;
 }
 function coverPrompt(premise) {
-    return `Portrait paperback cover art for the literary novel "${premise.title}". ${premise.logline} Oil on linen, restrained palette of ink black, warm greige, oxblood and a single small vermilion glow; visible brush texture and aged varnish; one light source, one silhouette, deep atmospheric perspective; generous empty sky at the top for a title. Mid-century literary jacket art. No text, no letters, no watermark, no logo.`;
+    return `Award-winning bestselling traditional publishing book cover art for the novel "${premise.title}". ${premise.logline}. Breathtaking cinematic composition, 8k resolution, highly detailed, striking silhouette, perfect lighting, moody atmosphere, rich textures. Epic and professional. ABSOLUTELY NO TEXT, NO LETTERS, NO WATERMARKS, NO TYPOGRAPHY. Clean empty space at the top.`;
 }
 function kdpPrompt(premise) {
     return `You are the imprint sheet of a professional novel press, preparing an Amazon KDP listing.
@@ -2869,7 +2870,7 @@ function descriptionHtml(book, cat) {
         `<p><b>${hook}.</b></p>`,
         `<p>${book.premise}</p>`,
         `<p>${cat.tropes.slice(0, 3).map((t)=>t.charAt(0).toUpperCase() + t.slice(1)).join(" · ")} — perfect for fans of ${cat.comps.join(", ")}.</p>`,
-        `<p><i>${cat.price} · free in Kindle Unlimited · a complete novel, ${TARGET_WORDS.toLocaleString("en-US")} words, ${TARGET_CHAPTERS} chapters.</i></p>`
+        `<p><i>${cat.price} · free in Kindle Unlimited · a complete, immersive 50,000-word novel.</i></p>`
     ].join("");
 }
 async function runPipeline(novelId) {
@@ -2902,7 +2903,12 @@ async function runPipeline(novelId) {
         /* ── Phase I — Premise ── */ await step(novelId, 1, "drafting", async ()=>{
             let detail = `${cat.name} · ${band.name} · bundled premise`;
             if (model) {
-                const r = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["complete"])((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$manuscript$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$locals$3e$__["premisePrompt"])(book.genre, row.title || undefined) + guidance(cat, band), 1);
+                // Fetch recent titles so the AI doesn't repeat itself
+                const recent = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$index$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["db"].select({
+                    title: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["novels"].title
+                }).from(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["novels"]).orderBy((0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$drizzle$2d$orm$2f$sql$2f$expressions$2f$select$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["desc"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["novels"].createdAt)).limit(15);
+                const avoidTitles = recent.map((r)=>r.title);
+                const r = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["complete"])((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$manuscript$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$locals$3e$__["premisePrompt"])(book.genre, avoidTitles, row.title || undefined) + guidance(cat, band), 1);
                 const j = r ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["extractJson"])(r.text) : null;
                 if (r && j?.title && j.logline) {
                     book.title = j.title;
@@ -3017,21 +3023,21 @@ async function runPipeline(novelId) {
                         paragraphs: paras
                     };
                 }
-                // ── PASS 1: write the planned chapters ──
-                for (const o of chapterOutline){
-                    const ch = await writeChapter(o);
-                    if (ch) {
-                        built.push(ch);
-                        totalWords = built.reduce((s, c)=>s + countW(c.paragraphs), 0);
+                // ── PASS 1: write the planned chapters IN PARALLEL BATCHES (MASSIVE SPEEDUP) ──
+                const BATCH_SIZE = 5;
+                for(let i = 0; i < chapterOutline.length; i += BATCH_SIZE){
+                    const batch = chapterOutline.slice(i, i + BATCH_SIZE);
+                    const results = await Promise.all(batch.map((o)=>writeChapter(o)));
+                    for (const ch of results){
+                        if (ch) built.push(ch);
                     }
-                    // checkpoint every 4 chapters so the UI can track progress
-                    if (built.length % 4 === 0 && built.length > 0) {
-                        await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$index$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["db"].update(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["novels"]).set({
-                            chapters: built,
-                            words: totalWords,
-                            status: "drafting"
-                        }).where((0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$drizzle$2d$orm$2f$sql$2f$expressions$2f$conditions$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["eq"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["novels"].id, novelId));
-                    }
+                    totalWords = built.reduce((s, c)=>s + countW(c.paragraphs), 0);
+                    // checkpoint after every batch so the UI can track progress
+                    await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$index$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["db"].update(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["novels"]).set({
+                        chapters: built,
+                        words: totalWords,
+                        status: "drafting"
+                    }).where((0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$drizzle$2d$orm$2f$sql$2f$expressions$2f$conditions$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["eq"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["novels"].id, novelId));
                 }
                 // ── PASS 2: if still under 50k, keep adding chapters until we hit it ──
                 let bonus = 0;
@@ -3061,28 +3067,58 @@ async function runPipeline(novelId) {
                         break;
                     }
                 }
-                console.log(`[pipeline] manuscript complete: ${built.length} chapters, ${totalWords.toLocaleString("en-US")} words`);
-                // ── PASS 3: editorial gate — revise every chapter, keep the better draft ──
+                console.log(`[pipeline] manuscript drafted: ${built.length} chapters, ${totalWords.toLocaleString("en-US")} words`);
+                // ── PASS 3: PRO DESK REPAIR BOT ──
+                // Instead of blind revisions, we run the Pro Desk analysis on the full manuscript
+                // and surgically repair ONLY the chapters that caused failures.
                 if (built.length >= 10 && process.env.QUALITY_REVISE !== "off") {
                     let improved = 0;
+                    let fixedHooks = 0;
+                    let fixedContinuity = 0;
+                    // 1. Check Hook Failures
                     for(let i = 0; i < built.length; i++){
-                        const before = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$craft$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["analyse"])(built[i].paragraphs.join("\n\n"));
-                        const r2 = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["complete"])(editPrompt(built[i], cat), 0.5);
-                        const p2 = r2 ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["extractJson"])(r2.text) : null;
-                        const paras2 = (p2?.paragraphs ?? []).map(String).filter((p)=>p.trim().length > 40);
-                        if (paras2.length >= 2) {
-                            const after = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$craft$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["analyse"])(paras2.join("\n\n"));
-                            if (after.score > before.score || after.score === before.score && after.clicheHits < before.clicheHits) {
-                                built[i] = {
-                                    ...built[i],
-                                    paragraphs: paras2
-                                };
+                        const c = built[i];
+                        const last = (c.paragraphs[c.paragraphs.length - 1] ?? "").trim();
+                        const lastSentence = (last.match(/[^.!?]+[.!?]*$/) ?? [
+                            last
+                        ])[0].trim();
+                        const hasHook = /\?$/.test(lastSentence) || /[…]$/.test(lastSentence) || /\b(but|until|yet|never|not once|now)\b/i.test(lastSentence) || lastSentence.split(/\s+/).length <= 14;
+                        if (!hasHook) {
+                            // Surgically repair the ending of this specific chapter
+                            const r2 = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["complete"])(`Rewrite ONLY the final two paragraphs of this chapter to end on a sharp cliffhanger, an open question, or a striking revelation. Keep the prose clean and punchy. Return ONLY JSON: {"paragraphs":[]} \n\n ${c.paragraphs.slice(-3).join("\n\n")}`, 0.6);
+                            const p2 = r2 ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["extractJson"])(r2.text) : null;
+                            if (p2?.paragraphs?.length) {
+                                built[i].paragraphs = [
+                                    ...c.paragraphs.slice(0, -2),
+                                    ...p2.paragraphs
+                                ];
                                 improved++;
+                                fixedHooks++;
                             }
                         }
                     }
-                    console.log(`[pipeline] editorial gate: improved ${improved}/${built.length}`);
-                    // recalculate total after editing (edits can change length)
+                    // 2. Check Continuity Gaps (Missing characters)
+                    const bodyText = built.map((c)=>c.paragraphs.join(" ")).join(" ");
+                    const missingCast = book.cast.map((c)=>c.split("—")[0].split(/[,(.]/)[0].trim()).filter((name)=>{
+                        return name.length > 2 && (bodyText.match(new RegExp(`\\b${name.split(/\s+/)[0]}\\b`, "gi")) ?? []).length < 2;
+                    });
+                    if (missingCast.length > 0) {
+                        // Inject missing characters into middle chapters
+                        for (const char of missingCast){
+                            const targetIdx = Math.floor(built.length / 2) + Math.floor(Math.random() * 4); // Inject around the middle
+                            const c = built[targetIdx];
+                            if (!c) continue;
+                            const r2 = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["complete"])(`The character "${char}" from the cast list is missing from the story. Rewrite the following chapter to organically include an interaction or scene with "${char}". Keep the length the same. Return ONLY JSON: {"paragraphs":[]} \n\n ${c.paragraphs.join("\n\n")}`, 0.7);
+                            const p2 = r2 ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["extractJson"])(r2.text) : null;
+                            const paras2 = (p2?.paragraphs ?? []).map(String).filter((p)=>p.trim().length > 40);
+                            if (paras2.length > 2) {
+                                built[targetIdx].paragraphs = paras2;
+                                improved++;
+                                fixedContinuity++;
+                            }
+                        }
+                    }
+                    console.log(`[pipeline] Pro Desk Repair Bot: improved ${improved} chapters (Hooks fixed: ${fixedHooks}, Continuity fixed: ${fixedContinuity})`);
                     totalWords = built.reduce((s, c)=>s + countW(c.paragraphs), 0);
                 }
                 chapters = built;

@@ -3738,10 +3738,11 @@ const GENRES = [
     "Crime",
     "Historical Family Saga"
 ];
-function premisePrompt(genre, seed) {
+function premisePrompt(genre, avoidTitles, seed) {
+    const avoid = avoidTitles.length > 0 ? `\nCRITICAL: DO NOT use any of these existing plots or titles: ${avoidTitles.join(" | ")}.` : "";
     return `You are the premise engine of a professional novel press preparing a Kindle eBook.
 
-Write ONE original premise for a ${genre}${seed ? ` inspired by this working title: "${seed}"` : ""}.
+Write ONE highly original premise for a ${genre}${seed ? ` inspired by this working title: "${seed}"` : ""}.${avoid}
 
 Rules:
 - The logline: one clear want, one threat, one setting. 12 words max. Plain words — no fancy vocabulary in the logline.
@@ -3785,10 +3786,10 @@ function platesPrompt(premise, slot) {
         mid: "the turning point of the novel, an interior scene, one shaft of light",
         outro: "the final image of the novel, resolution, low light, open horizon"
     };
-    return `${brief[slot]} for the literary novel "${premise.title}" (${premise.genre}). ${premise.logline} Rendered as a nineteenth-century steel engraving printed on warm ivory book stock: fine cross-hatched line work, ink black on cream paper, faint plate impression and foxing at the edges, calm space at the base for a caption. Austere, elegiac. No text, no lettering, no watermark, no signature.`;
+    return `Masterpiece vintage book illustration. ${brief[slot]} for the novel "${premise.title}" (${premise.genre}). ${premise.logline} Rendered strictly as a high-end nineteenth-century steel engraving printed on warm ivory book stock. Exquisite detail, fine cross-hatched line work, ink black on cream paper, atmospheric lighting, photogravure quality. ABSOLUTELY NO TEXT, NO LETTERS, NO CAPTIONS, NO WATERMARK.`;
 }
 function coverPrompt(premise) {
-    return `Portrait paperback cover art for the literary novel "${premise.title}". ${premise.logline} Oil on linen, restrained palette of ink black, warm greige, oxblood and a single small vermilion glow; visible brush texture and aged varnish; one light source, one silhouette, deep atmospheric perspective; generous empty sky at the top for a title. Mid-century literary jacket art. No text, no letters, no watermark, no logo.`;
+    return `Award-winning bestselling traditional publishing book cover art for the novel "${premise.title}". ${premise.logline}. Breathtaking cinematic composition, 8k resolution, highly detailed, striking silhouette, perfect lighting, moody atmosphere, rich textures. Epic and professional. ABSOLUTELY NO TEXT, NO LETTERS, NO WATERMARKS, NO TYPOGRAPHY. Clean empty space at the top.`;
 }
 function kdpPrompt(premise) {
     return `You are the imprint sheet of a professional novel press, preparing an Amazon KDP listing.
