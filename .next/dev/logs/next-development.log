@@ -1,3 +1,3 @@
-{"timestamp":"00:00:03.287","source":"Server","level":"LOG","message":"[db] source: process env: DATABASE_URL"}
-{"timestamp":"00:00:03.290","source":"Server","level":"LOG","message":"[press] idle — set AUTO_PRESS=true to publish five novels a day unattended"}
-{"timestamp":"00:00:03.296","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:04.498","source":"Server","level":"LOG","message":"[db] source: process env: DATABASE_URL"}
+{"timestamp":"00:00:04.500","source":"Server","level":"LOG","message":"[press] idle — set AUTO_PRESS=true to publish five novels a day unattended"}
+{"timestamp":"00:00:04.505","source":"Server","level":"LOG","message":""}
