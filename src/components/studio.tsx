@@ -362,20 +362,7 @@ export default function Studio({ initialId, novels: initialNovels, quota, provid
           </a>
           <span className="label hidden text-greige-dk sm:block">Studio</span>
           <div className="ml-auto flex items-center gap-3">
-            <span className="hidden font-mono text-[11px] tabular-nums text-greige-dk md:block">
-              {quotaState.used}/{quotaState.allowed} this {quotaState.plan.windowDays === 1 ? "day" : "week"} · {quotaState.plan.name}
-            </span>
-            {quotaState.remaining === 0 ? (
-              <CheckoutButton
-                plan="press"
-                onDone={() => window.location.reload()}
-                className="bg-verm px-4 py-2 label text-paper hover:bg-ink"
-              >
-                Unlock the full slate
-              </CheckoutButton>
-            ) : (
-              <span className="label text-verm">{quotaState.remaining} left</span>
-            )}
+            <span className="label text-verm">{quotaState.remaining} novels left to run today</span>
           </div>
         </div>
       </header>
@@ -720,9 +707,9 @@ export default function Studio({ initialId, novels: initialNovels, quota, provid
           </Panel>
         </div>
 
-        {/* ── serial, craft, package ── */}
+        {/* ── manuscript analysis & package ── */}
         <div className="xl:col-span-3">
-          {/* 30-day serial meter */}
+          {/* Novel stats meter */}
           <Panel
             title="Novel stats"
             right={<span className="font-mono text-[11px] tabular-nums text-verm">{novel?.words?.toLocaleString("en-US") ?? "—"} w</span>}
@@ -751,9 +738,9 @@ export default function Studio({ initialId, novels: initialNovels, quota, provid
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-[12px] leading-relaxed text-greige-dk">
-            Complete, unabridged novel written in a single pass. Master Bot enforces storytelling, emotional stakes, and pacing. Pro Desk Bot automatically repairs continuity and chapter hooks.
-          </p>
+              <p className="mt-3 text-[12px] leading-relaxed text-greige-dk">
+                Complete, unabridged novel written in a single pass. The press targets 50,000 words across 20 chapters. Master Bot enforces storytelling, emotional stakes, and pacing. Pro Desk Bot automatically repairs continuity and chapter hooks live.
+              </p>
         </div>
       </Panel>
 
@@ -863,51 +850,11 @@ export default function Studio({ initialId, novels: initialNovels, quota, provid
             right={pro ? <span className="font-mono text-[13px] text-verm">{pro.score}/{pro.max} · {pro.grade}</span> : null}
           >
             <div className="p-4">
-              {/* ═══ REPAIR BOT BUTTON ═══ */}
-              {novel && (fails > 0 || warns > 0 || !novel.words || novel.words === 0) ? (
-                <div className="mb-4 border border-verm/40 bg-verm/5 p-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        if (!novelId) return;
-                        setBusy("repair");
-                        setErr("");
-                        try {
-                          const res = await fetch("/api/repair", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ novelId }),
-                          });
-                          const data = await res.json();
-                          setErr(data.message || "Repair complete.");
-                          if (data.action === "restarted") {
-                            // Poll for the pipeline to finish
-                            setTimeout(() => { load(novelId); refreshSlate(); }, 2000);
-                          } else {
-                            await load(novelId);
-                          }
-                        } finally {
-                          setBusy("");
-                        }
-                      }}
-                      disabled={busy !== "" || isRunning}
-                      className="bg-verm px-5 py-2.5 label text-paper transition-colors hover:bg-ink disabled:opacity-40"
-                    >
-                      {busy === "repair" ? "🔧 Bot repairing…" : novel.words === 0 ? "🔧 Write this novel now" : "🔧 Fix all failures"}
-                    </button>
-                    <span className="text-[12px] text-greige-dk">
-                      {novel.words === 0
-                        ? "Novel is empty — the bot will restart the full pipeline and write 20 chapters."
-                        : `${fails} blocking · ${warns} advisory — the bot will diagnose and repair.`}
-                    </span>
-                  </div>
-                  {novel.words === 0 && novel.demo ? (
-                    <p className="mt-2 text-[12px] text-verm-dk font-semibold">
-                      ⚠ To generate a 50,000-word AI novel, add GEMINI_API_KEY or NVIDIA_API_KEY in the Key Vault at /setup first.
-                    </p>
-                  ) : null}
-                </div>
+              {/* Automated Pro Desk Repair Bot runs as part of Phase III */}
+              {novel && isRunning ? (
+                 <div className="mb-4 border border-ink/20 bg-paper-2 p-3">
+                    <p className="label text-verm italic">🔧 Repair Bot is active — fixing hooks, continuity and style live…</p>
+                 </div>
               ) : null}
 
               {!pro ? (

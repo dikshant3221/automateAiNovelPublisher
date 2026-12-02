@@ -2590,7 +2590,7 @@ const TARGET_CHAPTERS = 20;
 const WORDS_PER_CHAPTER = Math.round(TARGET_WORDS / TARGET_CHAPTERS); // 2,500
 const uid = ()=>globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 const sleep = (ms)=>new Promise((r)=>setTimeout(r, ms));
-const DWELL = 500;
+const DWELL = 0; // Run at full speed
 function countWords(chapters) {
     return chapters.reduce((s, c)=>s + c.paragraphs.join(" ").split(/\s+/).filter(Boolean).length, 0);
 }
@@ -2972,6 +2972,21 @@ async function runPipeline(novelId) {
                             }
                         }
                     }
+                    // 3. Check Readability & Telling (Show Don't Tell)
+                    for(let i = 0; i < built.length; i++){
+                        const c = built[i];
+                        const stats = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$craft$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["analyse"])(c.paragraphs.join("\n\n"));
+                        const tooTelling = stats.filterRate > 2.2;
+                        const tooMonotone = stats.stdevSentence < 5;
+                        if (tooTelling || tooMonotone) {
+                            const r2 = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["complete"])(`Revise this chapter to improve its craft. ${tooTelling ? "Convert 'she felt' and 'he was' into action and sensory detail (Show Don't Tell)." : ""} ${tooMonotone ? "Vary the sentence lengths significantly to create a better rhythm." : ""} Keep the plot and events exactly the same. Return ONLY JSON: {"paragraphs":[]} \n\n ${c.paragraphs.join("\n\n")}`, 0.5);
+                            const p2 = r2 ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$providers$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["extractJson"])(r2.text) : null;
+                            if (p2?.paragraphs?.length) {
+                                built[i].paragraphs = p2.paragraphs;
+                                improved++;
+                            }
+                        }
+                    }
                     console.log(`[pipeline] Pro Desk Repair Bot: improved ${improved} chapters (Hooks fixed: ${fixedHooks}, Continuity fixed: ${fixedContinuity})`);
                     totalWords = built.reduce((s, c)=>s + countW(c.paragraphs), 0);
                 }
@@ -3327,7 +3342,7 @@ const PLANS = {
         lines: [
             "5 imprints every day · one per shelf",
             "Five rotating shelves AND all five age ranges (8–12, 13–17, 18–25, 26–54, 55+)",
-            "30-part serial engine · 30-day reads",
+            "50k-word full novel engine · 20 chapters",
             "Gemini / NVIDIA / OpenRouter / Agnes / BazaarLink routing",
             "Model-generated cover + 3 interior plates",
             "Poster, marketing kit, KDP sheet per book",
@@ -3471,8 +3486,10 @@ async function listSavedProviders() {
 }
 async function upsertProvider(input) {
     const now = new Date();
+    const id = input.id ?? globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    // Try update first; if 0 rows affected, insert
     if (input.id) {
-        await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$index$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["db"].update(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["providerConfigs"]).set({
+        const result = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$index$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["db"].update(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["providerConfigs"]).set({
             slug: input.slug,
             label: input.label,
             kind: input.kind,
@@ -3485,9 +3502,10 @@ async function upsertProvider(input) {
             notes: input.notes ?? "",
             updatedAt: now
         }).where((0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$drizzle$2d$orm$2f$sql$2f$expressions$2f$conditions$2e$js__$5b$instrumentation$5d$__$28$ecmascript$29$__["eq"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["providerConfigs"].id, input.id));
-        return input.id;
+        // Check if any row was actually updated
+        if (result.rowCount ?? 0 > 0) return input.id;
+    // Fall through to insert
     }
-    const id = globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$index$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["db"].insert(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["providerConfigs"]).values({
         id,
         slug: input.slug,
@@ -3954,16 +3972,10 @@ var __turbopack_async_dependencies__ = __turbopack_handle_async_dependencies__([
 ;
 ;
 async function currentQuota() {
-    const sub = (await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$index$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["db"].select().from(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["subscriptions"]).limit(1))[0] ?? null;
-    const plan = process.env.FREE_MODE === "true" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$plans$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["FREE_PLAN"] : (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$plans$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["planOf"])(sub?.plan);
+    // Always use FREE_PLAN - remove payment concept entirely
+    const plan = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$plans$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["FREE_PLAN"];
     const windowMs = plan.windowDays * 86400000;
-    let since = sub?.windowStartedAt ? new Date(sub.windowStartedAt).getTime() : Date.now() - windowMs;
-    if (Date.now() - since > windowMs) {
-        since = Date.now();
-        if (sub) await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$index$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["db"].update(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["subscriptions"]).set({
-            windowStartedAt: new Date(since)
-        }).where((0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$drizzle$2d$orm$2f$sql$2f$expressions$2f$conditions$2e$js__$5b$instrumentation$5d$__$28$ecmascript$29$__["eq"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["subscriptions"].id, sub.id));
-    }
+    const since = Date.now() - windowMs;
     const [{ n: used } = {
         n: 0
     }] = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$index$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["db"].select({
@@ -4305,7 +4317,7 @@ const PHASES = [
         provider: "outline model",
         budget: "1 pass · ~6,000 tok",
         artifact: "spine.json",
-        strategy: "Chapter one ends on an open question in its final line — the widow's hook. Kindle Unlimited read-through collapses at 6% and 41% of the book; both positions are engineered as turns, never as resolutions."
+        strategy: "Chapter one ends on an open question in its final line — the hook. The narrative structure is engineered for maximum engagement, with major turns at 20%, 50% and 85% to ensure reader retention from first page to last."
     },
     {
         n: 3,
@@ -4441,10 +4453,10 @@ function withVoice(prompt) {
     return `${prompt}\n\n${VOICE_BRIEF}`;
 }
 const CHAPTER_TARGETS = {
-    /** words per chapter to reach 60-100k across the whole book */ wordsMin: 1800,
-    wordsMax: 2600,
-    /** how many chapters to write in a single novel */ totalChapters: 30,
-    /** minutes to read one chapter at 250 wpm — this IS the 30-night plan */ minutesPerChapter: 10
+    /** words per chapter to reach 50k across the whole book */ wordsMin: 2200,
+    wordsMax: 2800,
+    /** how many chapters to write in a single novel */ totalChapters: 20,
+    /** estimated reading time per chapter */ minutesPerChapter: 10
 };
 }),
 ];

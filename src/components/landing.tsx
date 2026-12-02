@@ -122,29 +122,12 @@ function SlateBoard({ novels, quota }: { novels: Novel[]; quota: Quota }) {
             >
               {busy === "create" ? "Charging the press…" : "Run the day's slate"}
             </button>
-            <button
-              type="button"
-              onClick={() => post("advance")}
-              disabled={busy !== ""}
-              className="border border-ink/40 px-6 py-3 label transition-colors hover:border-verm hover:text-verm disabled:opacity-40"
-            >
-              {busy === "advance" ? "Advancing…" : "Advance every serial"}
-            </button>
             <a
               href="/api/slate/bundle"
               className="border border-ink/40 px-6 py-3 label transition-colors hover:border-verm hover:text-verm"
             >
               ↓ Day bundle (.zip)
             </a>
-            {quota.remaining < 4 ? (
-              <CheckoutButton
-                plan="press"
-                onDone={() => window.location.reload()}
-                className="bg-verm px-6 py-3 label text-paper transition-colors hover:bg-ink"
-              >
-                Unlock all five →
-              </CheckoutButton>
-            ) : null}
           </div>
         </div>
 
@@ -187,9 +170,9 @@ function SlateBoard({ novels, quota }: { novels: Novel[]; quota: Quota }) {
                           <dd className="text-ink">{cat.targetWords.toLocaleString("en-US")} w</dd>
                         </div>
                         <div className="flex justify-between">
-                          <dt>30-night read</dt>
+                          <dt>structure</dt>
                           <dd className="text-ink">
-                            {Math.round(cat.targetWords / cat.parts).toLocaleString("en-US")} w · {cat.minutesPerDay} min
+                            {cat.parts} chapters · immersive read
                           </dd>
                         </div>
                         <div className="flex justify-between">
@@ -699,87 +682,25 @@ export default function Landing({ novels, quota, provider, lastRunAt, dbError }:
         </div>
       </section>
 
-      {/* ───────────────────────── plates / pricing ───────────────────────── */}
-      <section id="plates" className="mx-auto max-w-[1260px] px-5 py-20 md:px-8 md:py-28">
+      <section id="publishing" className="mx-auto max-w-[1260px] px-5 py-20 md:px-8 md:py-28">
         <Reveal>
-          <Eyebrow n="V">Plates &amp; terms</Eyebrow>
+          <Eyebrow n="V">Publishing</Eyebrow>
           <div className="mt-6 grid gap-6 md:grid-cols-12">
             <h2 className="font-display text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[0.96] md:col-span-7">
-              Pay for the cadence,
+              Publishing,
               <br />
-              <span className="italic">not for the tokens.</span>
+              <span className="italic">honestly.</span>
             </h2>
             <p className="text-[15.5px] leading-[1.65] text-ink/70 md:col-span-5 md:pt-3">
-              Models are free-tier and routed from the server. What you are buying is the press itself: the seven phases, the typesetter, the
-              KDP sheet and one finished book every twenty-four hours.
+              Models are free-tier and routed from the server. The press provides the seven phases, the typesetter, the
+              KDP sheet and five finished books every single day.
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {PLAN_ORDER.map((id, i) => {
-            const p = PLANS[id];
-            const active = quota.plan.id === p.id;
-            return (
-              <Reveal key={p.id} delay={i * 0.07}>
-                <div
-                  className={`relative flex h-full flex-col border p-6 ${
-                    p.featured ? "border-ink bg-ink text-paper" : "border-ink/30 bg-paper-2/60"
-                  }`}
-                >
-                  {p.featured ? (
-                    <span className="absolute -top-3 right-5 rotate-[-4deg] border border-verm bg-verm px-3 py-1 label text-paper">
-                      One a day
-                    </span>
-                  ) : null}
-
-                  <span className={`label ${p.featured ? "text-paper/55" : "text-greige-dk"}`}>{p.cadence}</span>
-                  <h3 className={`mt-3 font-display text-[34px] leading-none ${p.featured ? "" : ""}`}>{p.name}</h3>
-                  <p className="mt-4 font-mono text-[38px] leading-none tabular-nums">
-                    ${p.price}
-                    <span className={`ml-1 font-sans text-[11px] tracking-widest ${p.featured ? "text-paper/50" : "text-greige-dk"}`}>
-                      {p.price ? "/ MONTH" : ""}
-                    </span>
-                  </p>
-                  <p className={`mt-4 text-[14px] leading-relaxed ${p.featured ? "text-paper/75" : "text-ink/70"}`}>{p.blurb}</p>
-
-                  <ul className={`mt-6 flex-1 space-y-2.5 border-t pt-5 text-[13.5px] ${p.featured ? "border-paper/25" : "border-ink/20"}`}>
-                    {p.lines.map((l) => (
-                      <li key={l} className="flex gap-3">
-                        <span className={`mt-[7px] h-1 w-1 shrink-0 ${p.featured ? "bg-verm-lt" : "bg-verm"}`} />
-                        <span className={p.featured ? "text-paper/85" : "text-ink/80"}>{l}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {active ? (
-                    <a href="/studio" className={`mt-6 block border px-5 py-3 text-center label ${p.featured ? "border-paper/40 text-paper" : "border-ink/40"}`}>
-                      Current plan
-                    </a>
-                  ) : p.price === 0 ? (
-                    <a href="/studio" className="mt-6 block border border-ink/40 px-5 py-3 text-center label hover:border-verm hover:text-verm">
-                      Start on Proof
-                    </a>
-                  ) : (
-                    <CheckoutButton
-                      plan={p.id}
-                      onDone={() => window.location.reload()}
-                      className={`mt-6 block w-full px-5 py-3 text-center label transition-colors ${
-                        p.featured ? "bg-verm text-paper hover:bg-paper hover:text-ink" : "bg-ink text-paper hover:bg-verm"
-                      }`}
-                    >
-                      Take {p.name}
-                    </CheckoutButton>
-                  )}
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-
         <Reveal delay={0.1}>
           <div className="mt-10 border border-ink/25 bg-paper-2/60 p-6 md:flex md:items-start md:gap-10">
-            <div className="label shrink-0 text-verm">Publishing, honestly</div>
+            <div className="label shrink-0 text-verm">The KDP Route</div>
             <div className="mt-3 grid gap-4 text-[14px] leading-relaxed text-ink/75 md:mt-0 md:grid-cols-2">
               <p>
                 Amazon exposes <strong>no public KDP upload API</strong> — no bot can legally publish on your behalf. So the seventh phase

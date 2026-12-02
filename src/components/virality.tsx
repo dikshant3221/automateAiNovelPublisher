@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { novels } from "@/db/schema";
 import type { Category } from "@/lib/categories";
 import { postingSlot, scoreHook, scoreTitle, shelfTrends } from "@/lib/trends";
@@ -29,9 +29,7 @@ export function ViralityDesk({ novel, cat }: { novel: Novel | null; cat: Categor
   const trends = res?.trends ?? shelfTrends(cat).slice(0, 4);
   // computed after mount only: server and browser can sit in different time
   // zones, and a weekday rendered twice must never disagree
-  const [localSlot, setLocalSlot] = useState<Res["slot"] | null>(null);
-  useEffect(() => setLocalSlot(postingSlot()), []);
-  const slot = res?.slot ?? localSlot;
+  const slot = postingSlot();
 
   async function generate() {
     if (!novel) return;

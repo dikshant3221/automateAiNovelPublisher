@@ -47,26 +47,26 @@ export const KB: Entry[] = [
   },
   {
     id: "slate",
-    topics: ["slate", "four", "4 books", "a day", "daily", "category", "categories", "shelf", "shelves", "niche"],
+    topics: ["slate", "five", "5 books", "a day", "daily", "category", "categories", "shelf", "shelves", "niche"],
     answer:
       "Run the day's slate and the press charges five slots, one per shelf and age range, rotated across sixteen niches so no two days repeat. Each slot shows title, author, words, chapter count and status; click any one in the Studio to read it.",
   },
   {
-    id: "serial",
-    topics: ["serial", "30", "thirty", "part", "parts", "continue", "length", "long", "advance"],
+    id: "novel-length",
+    topics: ["length", "words", "50k", "50,000", "long", "complete"],
     answer:
-      "Every book is planned as a 30-part serial: part one is composed at once, and Advance every serial sets the next part for every live book. Thirty parts ≈ thirty nights of reading, which is how you get a 90,000–128,000-word novel a reader actually finishes. Parts 2–30 need a model key.",
+      "Every book is written complete in one pass: target 50,000 words across 20 chapters. The press writes the whole novel at once, with an automated Pro Desk Repair Bot fixing hooks and continuity as it goes.",
   },
   {
     id: "pdf",
     topics: ["pdf", "download", "interior", "cover", "file", "print", "epub", "docx"],
     answer:
-      "Six downloads sit on every book: `full` (the whole proof), `interior` (the 6×9 black-only print file KDP wants for a paperback), `cover` (2:3 jacket), `sheet` (KDP metadata), `poster` (1200×1800 SVG) and `kit` (hooks, captions, A+ copy, email). Note KDP eBooks take EPUB/DOCX, not PDF — the PDF here is the paperback interior.",
+      "Seven downloads sit on every book: `full`, `epub`, `interior` (6×9 print PDF), `cover wrap` (full wrap with spine), `sheet` (KDP metadata), `poster` and `kit`. Note KDP eBooks take EPUB/DOCX, not PDF — the PDF here is the paperback interior.",
   },
   {
     id: "bundle",
-    topics: ["bundle", "zip", "all four", "batch", "export", "manifest"],
-    answer: "The day bundle is one zip with everything for all four books: manifest.csv plus interior, cover, KDP sheet, marketing kit and poster in a folder per book. One download, ready for a KDP session.",
+    topics: ["bundle", "zip", "all five", "batch", "export", "manifest"],
+    answer: "The day bundle is one zip with everything for all five books: manifest.csv plus EPUB, interior, cover wrap, KDP sheet, marketing kit and poster in a folder per book. One download, ready for a KDP session.",
   },
   {
     id: "craft",
@@ -132,7 +132,7 @@ export const KB: Entry[] = [
     id: "slots",
     topics: ["slot", "slots", "change", "edit", "genre", "custom", "my own", "title"],
     answer:
-      "The run form under the slate takes a working title and a shelf — a title you type becomes the book's title when a model is live. Slots themselves are the four shelves of the day; the shelf list lives in src/lib/categories.ts if you want to swap niches.",
+      "The run form under the slate takes a working title and a shelf — a title you type becomes the book's title when a model is live. Slots themselves are the five shelves of the day; the shelf list lives in src/lib/categories.ts if you want to swap niches.",
   },
   {
     id: "cover",

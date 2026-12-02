@@ -9,15 +9,10 @@ import { FREE_PLAN, planOf, quotaOf, type Quota } from "@/lib/plans";
  * fresh, empty window instead of a wall.
  */
 export async function currentQuota(): Promise<Quota> {
-  const sub = (await db.select().from(subscriptions).limit(1))[0] ?? null;
-  const plan = process.env.FREE_MODE === "true" ? FREE_PLAN : planOf(sub?.plan);
+  // Always use FREE_PLAN - remove payment concept entirely
+  const plan = FREE_PLAN;
   const windowMs = plan.windowDays * 86400000;
-
-  let since = sub?.windowStartedAt ? new Date(sub.windowStartedAt).getTime() : Date.now() - windowMs;
-  if (Date.now() - since > windowMs) {
-    since = Date.now();
-    if (sub) await db.update(subscriptions).set({ windowStartedAt: new Date(since) }).where(eq(subscriptions.id, sub.id));
-  }
+  const since = Date.now() - windowMs;
 
   const [{ n: used } = { n: 0 }] = await db
     .select({ n: count() })

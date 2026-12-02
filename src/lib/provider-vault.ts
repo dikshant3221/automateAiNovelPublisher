@@ -79,8 +79,11 @@ export async function upsertProvider(input: {
   notes?: string;
 }) {
   const now = new Date();
+  const id = input.id ?? (globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
+
+  // Try update first; if 0 rows affected, insert
   if (input.id) {
-    await db.update(providerConfigs).set({
+    const result = await db.update(providerConfigs).set({
       slug: input.slug,
       label: input.label,
       kind: input.kind,
@@ -93,9 +96,10 @@ export async function upsertProvider(input: {
       notes: input.notes ?? "",
       updatedAt: now,
     }).where(eq(providerConfigs.id, input.id));
-    return input.id;
+    // Check if any row was actually updated
+    if ((result as { rowCount?: number }).rowCount ?? 0 > 0) return input.id;
+    // Fall through to insert
   }
-  const id = globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   await db.insert(providerConfigs).values({
     id,
     slug: input.slug,

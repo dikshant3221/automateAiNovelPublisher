@@ -65,17 +65,14 @@ export function withVoice(prompt: string) {
 }
 
 /**
- * Full-novel chapter target. The novel is written all at once — not in 30
- * parts — but it is DESIGNED to take 30 days to read: each chapter ends with
- * enough tension that a reader naturally puts it down and picks it back up
- * the next evening.
+ * Full-novel chapter target. The novel is written all at once.
  */
 export const CHAPTER_TARGETS = {
-  /** words per chapter to reach 60-100k across the whole book */
-  wordsMin: 1800,
-  wordsMax: 2600,
+  /** words per chapter to reach 50k across the whole book */
+  wordsMin: 2200,
+  wordsMax: 2800,
   /** how many chapters to write in a single novel */
-  totalChapters: 30,
-  /** minutes to read one chapter at 250 wpm — this IS the 30-night plan */
+  totalChapters: 20,
+  /** estimated reading time per chapter */
   minutesPerChapter: 10,
 };

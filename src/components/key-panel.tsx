@@ -56,11 +56,12 @@ export function KeyPanel() {
         setErr(d?.error ?? "That key was refused.");
         return;
       }
+      const persisted = d.persisted === "database" ? " (saved to database — survives deploys)" : "";
       setSaved(
         name === "DATABASE_URL" && (values[name] ?? "").trim()
-          ? `DATABASE_URL saved to .env · ${d.masked} — restart the server to open the new connection.`
+          ? `DATABASE_URL saved · ${d.masked} — restart to open the new connection.`
           : d.masked
-            ? `${name} saved · ${d.masked}`
+            ? `${name} saved · ${d.masked}${persisted}`
             : `${name} removed`,
       );
       setValues((v) => ({ ...v, [name]: "" }));

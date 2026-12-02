@@ -34,7 +34,7 @@ export const PHASES: Phase[] = [
     budget: "1 pass · ~6,000 tok",
     artifact: "spine.json",
     strategy:
-      "Chapter one ends on an open question in its final line — the widow's hook. Kindle Unlimited read-through collapses at 6% and 41% of the book; both positions are engineered as turns, never as resolutions.",
+      "Chapter one ends on an open question in its final line — the hook. The narrative structure is engineered for maximum engagement, with major turns at 20%, 50% and 85% to ensure reader retention from first page to last.",
   },
   {
     n: 3,

@@ -5,7 +5,7 @@ import { PHASES } from "@/lib/strategy";
 import { estimatePages, paginate } from "@/lib/paginate";
 import { complete, extractJson, generateImage, textProvider } from "@/lib/providers";
 import { analyse, type Craft } from "@/lib/craft";
-import { cleanKeywords } from "@/lib/analysis";
+import { cleanKeywords, analysePro } from "@/lib/analysis";
 import { buildKit, type Kit } from "@/lib/kit";
 import { categoryOf, todaySlate, type Category } from "@/lib/categories";
 import { ageBandOf, bandForSlot, type AgeBand } from "@/lib/ages";
@@ -31,7 +31,7 @@ export const uid = () =>
   globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-const DWELL = 500;
+const DWELL = 0; // Run at full speed
 
 export function countWords(chapters: Chapter[]) {
   return chapters.reduce((s, c) => s + c.paragraphs.join(" ").split(/\s+/).filter(Boolean).length, 0);
@@ -413,6 +413,23 @@ export async function runPipeline(novelId: string) {
                    built[targetIdx].paragraphs = paras2;
                    improved++;
                    fixedContinuity++;
+                }
+             }
+          }
+
+          // 3. Check Readability & Telling (Show Don't Tell)
+          for (let i = 0; i < built.length; i++) {
+             const c = built[i];
+             const stats = analyse(c.paragraphs.join("\n\n"));
+             const tooTelling = stats.filterRate > 2.2;
+             const tooMonotone = stats.stdevSentence < 5;
+
+             if (tooTelling || tooMonotone) {
+                const r2 = await complete(`Revise this chapter to improve its craft. ${tooTelling ? "Convert 'she felt' and 'he was' into action and sensory detail (Show Don't Tell)." : ""} ${tooMonotone ? "Vary the sentence lengths significantly to create a better rhythm." : ""} Keep the plot and events exactly the same. Return ONLY JSON: {"paragraphs":[]} \n\n ${c.paragraphs.join("\n\n")}`, 0.5);
+                const p2 = r2 ? extractJson<{paragraphs?: string[]}>(r2.text) : null;
+                if (p2?.paragraphs?.length) {
+                   built[i].paragraphs = p2.paragraphs;
+                   improved++;
                 }
              }
           }

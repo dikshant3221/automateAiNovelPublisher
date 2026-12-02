@@ -16,7 +16,7 @@ import { categoryOf } from "@/lib/categories";
  * missing: with no credentials or no browser installed it still assembles
  * the complete package, records every step, and parks the job as `held`
  * with the exact reason. Add credentials + Playwright and the same job runs
- * itself, unattended, for all four slots a day.
+ * itself, unattended, for all five slots a day.
  *
  *   KDP_EMAIL / KDP_PASSWORD   (or KDP_SESSION_COOKIE)
  *   KDP_ADAPTER=playwright     KDP_AUTO_PUBLISH=true    KDP_SUBMIT=false
