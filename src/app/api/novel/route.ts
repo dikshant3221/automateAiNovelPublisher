@@ -23,7 +23,7 @@ export async function GET() {
     return NextResponse.json({
       novels: list,
       quota,
-      provider: providerSummary(),
+      provider: await providerSummary(),
       running: running ? { id: running.id, logs } : null,
     });
   } catch (err) {

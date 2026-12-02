@@ -96,7 +96,7 @@ export async function diagnose(): Promise<Diagnosis> {
   }
 
   /* ── 3 · model keys (optional by design) ── */
-  const provider = providerSummary();
+  const provider = await providerSummary();
   checks.push(
     provider.configured
       ? {
@@ -109,8 +109,8 @@ export async function diagnose(): Promise<Diagnosis> {
           id: "models",
           label: "Model routing",
           state: "warn",
-          detail: "No key supplied — the press runs its bundled specimen manuscript. Everything works, nothing is written fresh.",
-          fix: "Optional and free: add GEMINI_API_KEY, MISTRAL_API_KEY or NVIDIA_API_KEY to .env (see the keys section of /setup).",
+          detail: "No provider supplied — the press runs its bundled specimen manuscript. Everything works, nothing is written fresh.",
+          fix: "Optional and free: add providers in the Provider Vault at /setup (Gemini, NVIDIA, OpenRouter, Agnes, BazaarLink, or any OpenAI-compatible free gateway).", 
         },
   );
 

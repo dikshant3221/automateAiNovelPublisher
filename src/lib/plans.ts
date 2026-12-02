@@ -48,7 +48,7 @@ export const PLANS: Record<PlanId, Plan> = {
       "5 imprints every day · one per shelf",
       "Five rotating shelves AND all five age ranges (8–12, 13–17, 18–25, 26–54, 55+)",
       "30-part serial engine · 30-day reads",
-      "Gemini / Mistral / NVIDIA routing",
+      "Gemini / NVIDIA / OpenRouter / Agnes / BazaarLink routing",
       "Model-generated cover + 3 interior plates",
       "Poster, marketing kit, KDP sheet per book",
       "Day bundle: all four books, one download",

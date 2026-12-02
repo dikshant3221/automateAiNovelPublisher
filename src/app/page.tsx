@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   let list: (typeof novels.$inferSelect)[] = [];
   let quota = quotaOf(planOf("proof"), 0);
-  let provider = providerSummary();
+  let provider = await providerSummary();
   let lastRunAt: string | null = null;
   let dbError: string | null = null;
 
@@ -23,7 +23,7 @@ export default async function Home() {
     await ensureSeed();
     list = await db.select().from(novels).orderBy(desc(novels.createdAt)).limit(16);
     quota = await currentQuota();
-    provider = providerSummary();
+    provider = await providerSummary();
     lastRunAt = list.find((n) => n.provider !== "ledger")?.createdAt.toISOString() ?? null;
   } catch (err) {
     dbError = describeDbError(err);

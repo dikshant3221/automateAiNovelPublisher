@@ -93,6 +93,23 @@ export const publishJobs = pgTable("publish_jobs", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/** Vercel-safe provider vault: persisted in Postgres, not .env, so keys survive redeploys and serverless cold starts. */
+export const providerConfigs = pgTable("provider_configs", {
+  id: text("id").primaryKey(),
+  slug: text("slug").notNull(),
+  label: text("label").notNull(),
+  kind: text("kind").notNull().default("openai"), // gemini | openai
+  baseUrl: text("base_url").notNull().default(""),
+  apiKey: text("api_key").notNull().default(""),
+  model: text("model").notNull().default(""),
+  imageModel: text("image_model").notNull().default(""),
+  enabled: boolean("enabled").notNull().default(true),
+  priority: integer("priority").notNull().default(100),
+  notes: text("notes").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const subscriptions = pgTable("subscriptions", {
   id: text("id").primaryKey(),
   plan: text("plan").notNull().default("proof"),

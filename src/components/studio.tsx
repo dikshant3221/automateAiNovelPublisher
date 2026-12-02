@@ -678,7 +678,7 @@ export default function Studio({ initialId, novels: initialNovels, quota, provid
                   </div>
                   {novel.demo ? (
                     <p className="mt-4 border-l-2 border-verm bg-paper-2 px-4 py-3 text-[13px] leading-relaxed text-greige-dk">
-                      Specimen manuscript — part one is the bundled novel, set in real type. Add GEMINI_API_KEY, MISTRAL_API_KEY or
+                      Specimen manuscript — the bundled novel, set in real type. Add GEMINI_API_KEY, NVIDIA_API_KEY, OPENROUTER_API_KEY, AGNES_API_KEY or
                       NVIDIA_API_KEY and the press writes five original books a day, one per age range, on their own shelves.
                     </p>
                   ) : null}

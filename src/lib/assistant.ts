@@ -1,4 +1,4 @@
-import { complete, textProvider } from "@/lib/providers";
+import { complete, providerSummary } from "@/lib/providers";
 
 /**
  * The floor bot. Answers from a local knowledge base so it works with no
@@ -19,7 +19,7 @@ export const KB: Entry[] = [
     id: "keys",
     topics: ["gemini", "nvidia", "key", "generate", "original", "fresh", "ai", "mistral"],
     answer:
-      "Two free providers work as of November 2026 — any one is enough. Google Gemini: aistudio.google.com/apikey → set GEMINI_API_KEY (uses gemini-3.8-flash, free tier). NVIDIA NIM: build.nvidia.com → set NVIDIA_API_KEY (uses nemotron-3-ultra, free tier). Mistral was removed — their free tier ended and they now require a paid billing plan. Put the key in .env next to package.json; the server reads it immediately via the key vault at /setup without a restart.",
+      "Save providers in the Provider Vault at /setup. Supported free choices: Google AI Studio / Gemini, NVIDIA NIM, OpenRouter, Agnes AI, BazaarLink, plus any OpenAI-compatible free gateway. The app stores them in Postgres on Vercel, tries them in priority order, and automatically falls over to the next provider if one fails.",
   },
   {
     id: "kindle-setup",
@@ -49,7 +49,7 @@ export const KB: Entry[] = [
     id: "slate",
     topics: ["slate", "four", "4 books", "a day", "daily", "category", "categories", "shelf", "shelves", "niche"],
     answer:
-      "Run the day's slate and the press charges four slots, one per viral shelf, rotated across eight niches by day-of-year so no two days repeat. Each slot shows target length, price, tropes and status; open any one of them in the studio.",
+      "Run the day's slate and the press charges five slots, one per shelf and age range, rotated across sixteen niches so no two days repeat. Each slot shows title, author, words, chapter count and status; click any one in the Studio to read it.",
   },
   {
     id: "serial",
@@ -184,8 +184,8 @@ export function localAnswer(message: string): { reply: string; suggestions: stri
 
 export async function ask(message: string): Promise<{ reply: string; source: "model" | "local"; suggestions: string[] }> {
   const local = localAnswer(message);
-  const provider = textProvider();
-  if (!provider) return { reply: local.reply, source: "local", suggestions: local.suggestions };
+  const provider = await providerSummary();
+  if (!provider.configured) return { reply: local.reply, source: "local", suggestions: local.suggestions };
 
   const context = local.entry ? local.entry.answer : local.reply;
   const res = await complete(

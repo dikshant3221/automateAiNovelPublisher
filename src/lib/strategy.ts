@@ -29,8 +29,8 @@ export const PHASES: Phase[] = [
     n: 2,
     roman: "II",
     name: "Structural Draft",
-    role: "8-chapter spine, scene beats",
-    provider: "mistral-small-latest",
+    role: "20-chapter full-novel outline",
+    provider: "outline model",
     budget: "1 pass · ~6,000 tok",
     artifact: "spine.json",
     strategy:

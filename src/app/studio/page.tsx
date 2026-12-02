@@ -14,7 +14,7 @@ export default async function StudioPage({ searchParams }: { searchParams: Promi
   const { id } = await searchParams;
   let list: (typeof novels.$inferSelect)[] = [];
   let quota = quotaOf(planOf("proof"), 0);
-  let provider = providerSummary();
+  let provider = await providerSummary();
   let dbError: string | null = null;
 
   const ready = await dbReady();
@@ -24,7 +24,7 @@ export default async function StudioPage({ searchParams }: { searchParams: Promi
     await ensureSeed();
     list = await db.select().from(novels).orderBy(desc(novels.createdAt)).limit(16);
     quota = await currentQuota();
-    provider = providerSummary();
+    provider = await providerSummary();
   } catch (err) {
     dbError = describeDbError(err);
     console.error("[studio]", err instanceof Error ? err.message : err);

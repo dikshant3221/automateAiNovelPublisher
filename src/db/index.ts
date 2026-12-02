@@ -10,8 +10,23 @@ import { Pool } from "pg";
  * variable never arrives — so look for it ourselves before deciding anything.
  */
 function resolveDatabaseUrl(): { url?: string; source?: string } {
-  const fromEnv = process.env.DATABASE_URL?.trim();
-  if (fromEnv) return { url: fromEnv, source: "process env" };
+  const fromEnv =
+    process.env.DATABASE_URL?.trim() ||
+    process.env.POSTGRES_URL?.trim() ||
+    process.env.POSTGRES_PRISMA_URL?.trim() ||
+    process.env.POSTGRES_URL_NON_POOLING?.trim();
+  if (fromEnv)
+    return {
+      url: fromEnv,
+      source:
+        process.env.DATABASE_URL?.trim()
+          ? "process env: DATABASE_URL"
+          : process.env.POSTGRES_URL?.trim()
+            ? "process env: POSTGRES_URL"
+            : process.env.POSTGRES_PRISMA_URL?.trim()
+              ? "process env: POSTGRES_PRISMA_URL"
+              : "process env: POSTGRES_URL_NON_POOLING",
+    };
 
   const names = [".env", ".env.local", ".env.development", ".env.development.local"];
   let dir = process.cwd();

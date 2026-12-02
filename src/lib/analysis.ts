@@ -447,7 +447,7 @@ export function analysePro(novel: Novel, cat: Category): ProReport {
         : isSpecimen
           ? `${novel.words.toLocaleString("en-US")} words — this is the bundled specimen (the AI-written novel will be ~${TARGET.toLocaleString("en-US")} words). Add a free model key to write a full novel.`
           : `${novel.words.toLocaleString("en-US")} words — target is ${TARGET.toLocaleString("en-US")}. Re-run the imprint.`,
-    fix: novel.words >= 40000 ? "Full-length." : isSpecimen ? "Add any free model key (Gemini / Mistral / NVIDIA) to write a 50,000-word novel." : "Re-run the imprint.",
+    fix: novel.words >= 40000 ? "Full-length." : isSpecimen ? "Add any free provider in the Provider Vault (Gemini / NVIDIA / OpenRouter / Agnes / BazaarLink) to write a 50,000-word novel." : "Re-run the imprint.",
   });
 
   const seriesName = deriveSeries(novel, cat).name;

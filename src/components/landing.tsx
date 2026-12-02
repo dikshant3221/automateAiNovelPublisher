@@ -219,9 +219,7 @@ function SlateBoard({ novels, quota }: { novels: Novel[]; quota: Quota }) {
         <p className="mt-6 max-w-[86ch] text-[14px] leading-relaxed text-greige-dk">
           The slate rotates across eight shelves by day-of-year, so no two days publish the same five — and every day covers all five age
           ranges, 8–12 through 55+. Each book is planned as a{" "}
-          <strong className="text-ink">30-part serial</strong>: the press sets one part a night, and a book completes cover-to-cover in thirty
-          days — the length a reader actually finishes.{" "}
-          {quota.plan.id === "proof"
+          <strong className="text-ink">five complete novels</strong> are generated each day from five different shelves and five age ranges. Each one is a full-volume book, not a serial. {quota.plan.id === "proof"
             ? `You are on ${quota.plan.name}: ${quota.allowed} imprint every seven days. The Press opens all five slots a day.`
             : `${quota.plan.name} charges ${quota.plan.perDay} imprints a day.`}{" "}
           {running ? "Slots are charging now." : ""}

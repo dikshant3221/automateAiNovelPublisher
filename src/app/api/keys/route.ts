@@ -13,7 +13,13 @@ export async function GET() {
     const [diag] = await Promise.all([diagnose()]);
     return NextResponse.json({
       keys: keyStatus(),
-      configured: Boolean(process.env.GEMINI_API_KEY || process.env.MISTRAL_API_KEY || process.env.NVIDIA_API_KEY),
+      configured: Boolean(
+        process.env.GEMINI_API_KEY ||
+        process.env.NVIDIA_API_KEY ||
+        process.env.OPENROUTER_API_KEY ||
+        process.env.AGNES_API_KEY ||
+        process.env.BAZAARLINK_API_KEY,
+      ),
       freeMode: process.env.FREE_MODE === "true",
       diagnosis: diag,
     });

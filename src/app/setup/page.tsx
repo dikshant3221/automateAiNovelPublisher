@@ -1,6 +1,7 @@
 import { diagnose } from "@/lib/doctor";
 import { providerSummary } from "@/lib/providers";
 import { KeyPanel } from "@/components/key-panel";
+import { ProviderVault } from "@/components/provider-vault";
 import { dbStatus } from "@/db";
 import { DoctorPanel } from "@/components/doctor";
 import { Seal } from "@/components/seal";
@@ -12,10 +13,12 @@ export const metadata = { title: "Setup" };
 const ENV_BLOCK = `# ── storage ─────────────────────────────────────────────
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/app_db
 
-# ── free model keys (ANY ONE of these is enough) ────────
+# ── free model keys (ANY ONE is enough) ─────────────────
 GEMINI_API_KEY=                 # aistudio.google.com/apikey
-MISTRAL_API_KEY=                # console.mistral.ai/api-keys
 NVIDIA_API_KEY=                 # build.nvidia.com
+OPENROUTER_API_KEY=             # openrouter.ai/keys
+AGNES_API_KEY=                  # platform.agnes-ai.com
+BAZAARLINK_API_KEY=             # bazaarlink.ai/keys
 
 # ── optional image override ─────────────────────────────
 GEMINI_IMAGE_MODEL=gemini-2.0-flash-preview-image-generation
@@ -31,8 +34,7 @@ KDP_AUTO_PUBLISH=true
 
 # ── run the press by itself, every day ──────────────────
 AUTO_PRESS=true                # arms the scheduler at boot
-PRESS_HOUR=6                   # charge the day's four slots after 06:00
-SERIAL_HOUR=21                 # advance every serial after 21:00
+PRESS_HOUR=6                   # charge the day's five novels after 06:00
 
 # ── unlock everything, no payment ───────────────────────
 FREE_MODE=true`;
@@ -69,7 +71,7 @@ export default async function SetupPage() {
   } catch {
     diag = null;
   }
-  const provider = providerSummary();
+  const provider = await providerSummary();
 
   return (
     <div className="min-h-screen">
@@ -157,13 +159,15 @@ export default async function SetupPage() {
             ))}
           </div>
           <p className="mt-4 max-w-[72ch] text-[15px] leading-relaxed text-ink/75">
-            You do not have to touch a file at all: paste a key below, press <strong>Save</strong>, and the press starts writing immediately —
-            it is written to <span className="font-mono">.env</span> so it survives a restart, and injected into the running process so it works
-            right now. Press <strong>Test the connection</strong> and the app makes a real call to the model and reports the provider, the model
-            and the round-trip time.
+            For local development, the simple key vault below still writes to <span className="font-mono">.env</span>. On Vercel, use the
+            Provider Vault instead — it stores multiple providers in Postgres, so you can save them once and move straight to the Studio.
           </p>
 
-          <KeyPanel />
+          <ProviderVault />
+
+          <div className="mt-6">
+            <KeyPanel />
+          </div>
         </section>
 
         {/* 3 — kindle */}

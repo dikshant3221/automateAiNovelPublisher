@@ -185,7 +185,7 @@ type Book = { title: string; subtitle: string; author: string; genre: string; lo
    THE PRESS: seven phases, one complete 50,000-word novel.
    ═══════════════════════════════════════════════════════════════ */
 export async function runPipeline(novelId: string) {
-  const model = textProvider();
+  const model = await textProvider();
   let active = model?.model ?? "bundled specimen";
   let usingModel = Boolean(model);
 
